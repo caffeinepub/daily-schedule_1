@@ -1,0 +1,153 @@
+{
+  "kind": "build_request",
+  "title": "Everyday Scheduling Calendar App (Easy Day-to-Day Planner)",
+  "projectName": "Daily Schedule",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement Internet Identity sign-in so each user can manage a private, personal schedule.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make an app for scheduling everyday life like a calander and it should be easy to use in day today life"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Unauthenticated users are prompted to sign in with Internet Identity.",
+        "After sign-in, the app shows only the signed-in user’s events.",
+        "Sign-out returns the user to an unauthenticated state and clears cached event queries on the frontend."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create a backend data model and API for calendar events that supports creating, reading, updating, and deleting events per user.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make an app for scheduling everyday life like a calander"
+        ]
+      },
+      "acceptanceCriteria": [
+        "An event contains at least: id, title, startDateTime, endDateTime, optional notes, and createdAt/updatedAt timestamps.",
+        "Events are stored per Principal (user) and are not accessible across users.",
+        "Backend exposes methods to: list events in a date range, create event, update event, delete event.",
+        "Event IDs are stable and unique per user.",
+        "Backend validates that endDateTime is after startDateTime and rejects invalid inputs with clear errors."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build a simple, easy-to-use calendar UI with Month and Day views, including navigation (previous/next/today) and a clear visual indicator for the current day.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "it should be easy to use in day today life"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can switch between Month view and Day view.",
+        "Users can navigate to previous/next month and jump to Today.",
+        "Month view shows days in a grid and displays a compact preview of events on each day.",
+        "Clicking a day opens that day in Day view (or focuses the day) and lists events chronologically.",
+        "The current day is visually highlighted."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add an event create/edit experience optimized for quick daily use, including a fast “Add event” action and an event form.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "easy to use in day today life"
+        ]
+      },
+      "acceptanceCriteria": [
+        "There is a prominent “Add event” action available from the main calendar screen.",
+        "Event form supports: title (required), start date/time (required), end date/time (required), notes (optional).",
+        "Form shows inline validation errors before submission (e.g., missing title, end before start).",
+        "Users can edit an existing event from the event list/details and save changes.",
+        "Users can delete an event with a confirmation step."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Connect the frontend to the backend using React Query to load and mutate events, with loading, empty, and error states that keep the app responsive.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Event lists load from the backend and update after create/update/delete without a full page refresh.",
+        "Loading states are shown during fetch and mutations (e.g., disabled submit button, spinner/skeleton).",
+        "Empty states are shown when a day/month has no events.",
+        "Errors from backend calls are displayed in user-friendly English messages."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Apply a cohesive, distinct visual theme and layout that prioritizes readability and low-friction daily scheduling (do not use blue & purple as the primary palette).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "it should be easy to use"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app uses a consistent color palette, typography, spacing, and component styling across screens.",
+        "Primary actions (Add/Save) are visually prominent; secondary actions (Cancel) are clearly differentiated.",
+        "Calendar grid and event list are legible and usable on both desktop and mobile widths.",
+        "Primary palette is not blue & purple."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add and render generated static images as app branding/UX enhancements, stored under frontend/public/assets/generated.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are present in frontend/public/assets/generated and referenced directly by the frontend.",
+        "The app displays the app icon (favicon/app icon usage where applicable) and at least one illustration in an empty state or landing header area.",
+        "No backend endpoints are used to serve these images."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Motoko for the backend and keep all backend logic in a single main actor.",
+    "Do not edit files under frontend/src/components/ui or other frontend immutable paths listed in SYSTEM_CONTEXT; compose them instead.",
+    "Use English for all user-facing UI text."
+  ],
+  "nonGoals": [
+    "Push notifications, email reminders, or SMS reminders.",
+    "Third-party calendar integrations (Google Calendar, iCal sync).",
+    "Real-time multi-user shared calendars or collaborative scheduling."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal calendar app icon, flat vector style, warm neutral palette (app-icon.dim_512x512.png)",
+      "Friendly empty-state illustration of a simple desk with a planner and pen, flat vector style (empty-state-illustration.dim_1200x800.png)"
+    ],
+    "edits": []
+  }
+}

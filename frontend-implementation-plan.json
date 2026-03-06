@@ -1,0 +1,204 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Daily Schedule — Frontend Implementation Plan",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Add Internet Identity sign-in UX with per-user gating, first-time profile setup, and sign-out cache clearing.",
+      "acceptanceCriteria": [
+        "Unauthenticated users are prompted to sign in with Internet Identity.",
+        "After sign-in, the app shows only the signed-in user’s events.",
+        "Sign-out returns the user to an unauthenticated state and clears cached event queries on the frontend."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the root app UI that requires authentication before showing any calendar data (show a sign-in screen when not authenticated) and hosts the main calendar screen when authenticated. Use the selected \"authorization\" component guidance to ensure unauthenticated users cannot see any application data. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Implement a login/logout button using the existing Internet Identity hook and React Query's QueryClient to clear cached queries on logout (including user profile + event queries) per the selected \"authorization\" component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "operation": "create",
+          "description": "Add a first-login profile setup dialog that asks for a human-readable name when getCallerUserProfile returns null; do not show principal id in UI. Use shadcn-ui dialog/form primitives by composing existing components (do not edit immutable ui paths). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCurrentUserProfile.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that loads getCallerUserProfile only when an authenticated actor is ready, following the selected \"authorization\" component guidance to prevent profile setup modal flash. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure the App tree includes React Query provider + InternetIdentityProvider (already present) and that the QueryClient configuration supports clearing cached queries on logout from within the app (e.g., by using the same QueryClient instance throughout)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build an easy calendar UI with Month and Day views, navigation controls, and current-day highlighting.",
+      "acceptanceCriteria": [
+        "Users can switch between Month view and Day view.",
+        "Users can navigate to previous/next month and jump to Today.",
+        "Month view shows days in a grid and displays a compact preview of events on each day.",
+        "Clicking a day opens that day in Day view (or focuses the day) and lists events chronologically.",
+        "The current day is visually highlighted."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CalendarPage.tsx",
+          "operation": "create",
+          "description": "Create the main calendar screen with Month/Day view toggle, previous/next/today navigation, and a current-day highlight; clicking a day switches/focuses Day view and shows that day's events chronologically. Compose UI using shadcn-ui components (e.g., Tabs, Button, Card) without modifying immutable ui paths. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/calendar/MonthView.tsx",
+          "operation": "create",
+          "description": "Implement a month grid with per-day cells and compact event previews; emit a day-selected action to drive Day view. Compose UI using shadcn-ui primitives where helpful; do not edit immutable ui paths. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/calendar/DayView.tsx",
+          "operation": "create",
+          "description": "Implement a day timeline/list that renders events chronologically with clear time ranges and supports selecting an event for editing. Compose UI using shadcn-ui primitives; do not edit immutable ui paths. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/calendar/dateUtils.ts",
+          "operation": "create",
+          "description": "Add small, testable date utilities (start/end of day/month, formatting, comparisons, 'today' checks) used by Month/Day view and highlighting logic."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the authenticated app shell to render CalendarPage as the primary screen (no orphan views), and ensure the calendar UI is only reachable after sign-in (per REQ-1)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add quick event create/edit/delete flows with a prominent Add action, validated form, and delete confirmation.",
+      "acceptanceCriteria": [
+        "There is a prominent “Add event” action available from the main calendar screen.",
+        "Event form supports: title (required), start date/time (required), end date/time (required), notes (optional).",
+        "Form shows inline validation errors before submission (e.g., missing title, end before start).",
+        "Users can edit an existing event from the event list/details and save changes.",
+        "Users can delete an event with a confirmation step."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/events/EventFormDialog.tsx",
+          "operation": "create",
+          "description": "Create an event create/edit dialog with fields for title, start date/time, end date/time, and notes; include inline validation (required title, end after start) and submit/cancel actions. Compose with shadcn-ui Dialog, Input, Textarea, Button, and form helpers (no edits to immutable ui paths). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/events/DeleteEventConfirmDialog.tsx",
+          "operation": "create",
+          "description": "Create a confirmation dialog for deleting an event, with clear destructive styling and cancel option. Compose with shadcn-ui dialog/button primitives (no edits to immutable ui paths). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CalendarPage.tsx",
+          "operation": "modify",
+          "description": "Add a prominent “Add event” action on the main calendar screen; wire day/event selection to open the EventFormDialog for create/edit and the DeleteEventConfirmDialog for delete."
+        },
+        {
+          "path": "frontend/src/components/events/eventValidation.ts",
+          "operation": "create",
+          "description": "Centralize event form validation and user-friendly error messages (English) so they can be reused for create/edit flows."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Use React Query to fetch/mutate events with responsive loading/empty/error states and user-friendly error handling.",
+      "acceptanceCriteria": [
+        "Event lists load from the backend and update after create/update/delete without a full page refresh.",
+        "Loading states are shown during fetch and mutations (e.g., disabled submit button, spinner/skeleton).",
+        "Empty states are shown when a day/month has no events.",
+        "Errors from backend calls are displayed in user-friendly English messages."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useEvents.ts",
+          "operation": "create",
+          "description": "Implement React Query hooks to load events and perform create/update/delete mutations using the authenticated actor from useActor; invalidate/refetch relevant event queries after mutations to keep UI in sync without refresh."
+        },
+        {
+          "path": "frontend/src/hooks/useActor.ts",
+          "operation": "modify",
+          "description": "Ensure actor-dependent queries remain stable across identity changes and that event/user-profile queries are invalidated appropriately when the actor changes (supporting per-user event isolation in the UI)."
+        },
+        {
+          "path": "frontend/src/pages/CalendarPage.tsx",
+          "operation": "modify",
+          "description": "Connect Month/Day views to the useEvents hooks; add loading indicators/skeletons, empty states (including illustration wiring from REQ-7), and readable error banners/toasts with English messages derived from thrown errors."
+        },
+        {
+          "path": "frontend/src/components/events/backendErrorToMessage.ts",
+          "operation": "create",
+          "description": "Add a small mapper that converts backend call errors (including authorization/validation traps) into user-friendly English strings for display in the UI."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a cohesive warm-neutral theme prioritizing readability, avoiding blue/purple primary colors, and ensuring responsive layout.",
+      "acceptanceCriteria": [
+        "The app uses a consistent color palette, typography, spacing, and component styling across screens.",
+        "Primary actions (Add/Save) are visually prominent; secondary actions (Cancel) are clearly differentiated.",
+        "Calendar grid and event list are legible and usable on both desktop and mobile widths.",
+        "Primary palette is not blue & purple."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add global styling and Tailwind base layers with a warm-neutral primary palette (explicitly not blue/purple), readable typography defaults, and consistent spacing for calendar/event UI; align CSS variables with the existing Tailwind/shadcn token setup."
+        },
+        {
+          "path": "frontend/src/pages/CalendarPage.tsx",
+          "operation": "modify",
+          "description": "Apply layout structure (responsive container, spacing, typographic hierarchy) and ensure primary/secondary actions are visually distinct and accessible on mobile and desktop. Compose styling via Tailwind utilities and existing shadcn-ui components (no edits to immutable ui paths). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust theme tokens (if needed) to support the warm-neutral palette and ensure consistent, readable UI across screens without making blue/purple the primary palette."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add generated static branding images and render them directly in the UI without backend involvement.",
+      "acceptanceCriteria": [
+        "Generated images are present in frontend/public/assets/generated and referenced directly by the frontend.",
+        "The app displays the app icon (favicon/app icon usage where applicable) and at least one illustration in an empty state or landing header area.",
+        "No backend endpoints are used to serve these images."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/app-icon.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated app icon image asset at frontend/public/assets/generated/app-icon.dim_512x512.png and ensure it is referenced directly by the frontend (no backend involvement)."
+        },
+        {
+          "path": "frontend/public/assets/generated/empty-state-illustration.dim_1200x800.png",
+          "operation": "create",
+          "description": "Add the generated empty-state illustration asset at frontend/public/assets/generated/empty-state-illustration.dim_1200x800.png and ensure it is referenced directly by the frontend (no backend involvement)."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Wire the favicon/app icon usage to reference frontend/public/assets/generated/app-icon.dim_512x512.png where applicable for the app shell (static asset reference only)."
+        },
+        {
+          "path": "frontend/src/pages/CalendarPage.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/empty-state-illustration.dim_1200x800.png in an empty-state area (e.g., when a selected day/month has no events) and ensure the image is loaded as a static frontend asset (no backend usage)."
+        }
+      ]
+    }
+  ]
+}

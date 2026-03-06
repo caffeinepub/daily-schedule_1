@@ -1,0 +1,17 @@
+{
+  "frontend/src/App.tsx": "Main application component that handles authentication flow, showing login screen for unauthenticated users and calendar page for authenticated users with profile setup dialog when needed.",
+  "frontend/src/pages/CalendarPage.tsx": "Primary calendar interface with month/day view toggle, navigation controls, event management, and integrated header/footer layout.",
+  "frontend/src/components/calendar/MonthView.tsx": "Month grid calendar view displaying days with event previews, current day highlighting, and click-to-select functionality.",
+  "frontend/src/components/calendar/DayView.tsx": "Day timeline view showing chronological list of events for selected date with empty state illustration and add event action.",
+  "frontend/src/components/calendar/dateUtils.ts": "Date utility functions for filtering events by day, formatting event times, and checking if a date is today.",
+  "frontend/src/components/events/EventFormDialog.tsx": "Modal dialog for creating and editing events with form validation, date/time inputs, and delete functionality.",
+  "frontend/src/components/events/DeleteEventConfirmDialog.tsx": "Confirmation dialog for event deletion with destructive styling and loading state.",
+  "frontend/src/components/events/eventValidation.ts": "Form validation logic ensuring required fields and valid date/time ranges for events.",
+  "frontend/src/components/events/backendErrorToMessage.ts": "Error message mapper converting backend errors to user-friendly English messages.",
+  "frontend/src/components/auth/LoginButton.tsx": "Authentication button component handling Internet Identity login/logout with loading states and query cache clearing.",
+  "frontend/src/components/auth/ProfileSetupDialog.tsx": "First-time user profile setup dialog requesting user's name with form validation.",
+  "frontend/src/hooks/useCurrentUserProfile.ts": "React Query hooks for fetching and saving user profile with proper actor dependency handling to prevent modal flash.",
+  "frontend/src/hooks/useEvents.ts": "React Query hooks for all event CRUD operations with automatic cache invalidation.",
+  "frontend/src/index.css": "Global styles with warm neutral OKLCH color palette for light and dark modes, avoiding blue/purple primary colors.",
+  "frontend/index.html": "HTML entry point with app icon favicon reference and root div for React mounting."
+}

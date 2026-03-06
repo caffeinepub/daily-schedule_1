@@ -1,0 +1,136 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-internet-identity-sign-in-so-each-user-can-manage-a-private-personal-schedule",
+      "featureTitle": "Implement Internet Identity sign-in so each user can manage a private, personal schedule.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/hooks/useCurrentUserProfile.ts",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-simple-easy-to-use-calendar-ui-with-month-and-day-views-including-navigation-previous-next-today-and-a-clear-visual-indicator-for-the-current-day",
+      "featureTitle": "Build a simple, easy-to-use calendar UI with Month and Day views, including navigation (previous/next/today) and a clear visual indicator for the current day.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/calendar/DayView.tsx",
+        "frontend/src/components/calendar/MonthView.tsx",
+        "frontend/src/components/calendar/dateUtils.ts",
+        "frontend/src/pages/CalendarPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-event-create-edit-experience-optimized-for-quick-daily-use-including-a-fast-add-event-action-and-an-event-form",
+      "featureTitle": "Add an event create/edit experience optimized for quick daily use, including a fast “Add event” action and an event form.",
+      "files": [
+        "frontend/src/components/events/DeleteEventConfirmDialog.tsx",
+        "frontend/src/components/events/EventFormDialog.tsx",
+        "frontend/src/components/events/eventValidation.ts",
+        "frontend/src/pages/CalendarPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-connect-the-frontend-to-the-backend-using-react-query-to-load-and-mutate-events-with-loading-empty-and-error-states-that-keep-the-app-responsive",
+      "featureTitle": "Connect the frontend to the backend using React Query to load and mutate events, with loading, empty, and error states that keep the app responsive.",
+      "files": [
+        "frontend/src/components/events/backendErrorToMessage.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/hooks/useEvents.ts",
+        "frontend/src/pages/CalendarPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-cohesive-distinct-visual-theme-and-layout-that-prioritizes-readability-and-low-friction-daily-scheduling-do-not-use-blue-purple-as-the-primary-palette",
+      "featureTitle": "Apply a cohesive, distinct visual theme and layout that prioritizes readability and low-friction daily scheduling (do not use blue & purple as the primary palette).",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/src/pages/CalendarPage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-and-render-generated-static-images-as-app-branding-ux-enhancements-stored-under-frontend-public-assets-generated",
+      "featureTitle": "Add and render generated static images as app branding/UX enhancements, stored under frontend/public/assets/generated.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/pages/CalendarPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

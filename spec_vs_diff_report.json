@@ -1,0 +1,100 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-18T05:24:49.278Z",
+  "summary": "The diff implements Internet Identity-based auth flow on the frontend, Month/Day calendar UI with navigation and highlighting, event CRUD dialogs with inline validation, and React Query hooks for loading/mutating events. However, several backend event-model/API requirements (timestamps, notes, date-range listing, and backend validation) are missing or not evidenced. The diff also adds unrequested access-control/admin-token and user-profile features.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Event data model includes at least: id, title, startDateTime, endDateTime, optional notes, and createdAt/updatedAt timestamps.",
+      "reason": "Backend Event type uses {id, title, description, startTime, endTime} and does not show notes nor createdAt/updatedAt timestamps.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Backend exposes a method to list events in a date range.",
+      "reason": "Backend shows getAllEvents() and getEvent(), but no method evidenced that accepts a date range to filter events.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useEvents.ts"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Backend validates that endDateTime is after startDateTime and rejects invalid inputs with clear errors.",
+      "reason": "Frontend validates end after start (eventValidation.ts), but backend createEvent/updateEvent in the diff do not show any validation of endTime > startTime.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/events/eventValidation.ts"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Generated images are present in frontend/public/assets/generated (app icon and empty-state illustration).",
+      "reason": "Frontend references /assets/generated/empty-state-illustration.dim_1200x800.png, but the diff summary does not show the actual image files under frontend/public/assets/generated (some added files are omitted/truncated, so presence cannot be confirmed from provided evidence).",
+      "evidence": [
+        "frontend/src/components/calendar/DayView.tsx"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "The app displays the app icon (favicon/app icon usage where applicable).",
+      "reason": "The UI uses a lucide-react Calendar icon in multiple places, but there is no evidence of using the generated app-icon.dim_512x512.png as a favicon/app icon in the shown diff.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/CalendarPage.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile concept and required profile-setup dialog (name capture) before using the calendar.",
+      "reason": "BuildRequest does not mention user profiles; it only requires private schedules per Principal via Internet Identity.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useCurrentUserProfile.ts",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "Custom access control/admin initialization via secret token in URL (caffeineAdminToken) and authorization mixin.",
+      "reason": "BuildRequest does not request an admin token flow or authorization framework beyond Internet Identity sign-in and per-user data separation.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/utils/urlParams.ts"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/auth/ProfileSetupDialog.tsx",
+    "frontend/src/components/calendar/DayView.tsx",
+    "frontend/src/components/calendar/MonthView.tsx",
+    "frontend/src/components/calendar/dateUtils.ts",
+    "frontend/src/components/events/DeleteEventConfirmDialog.tsx",
+    "frontend/src/components/events/EventFormDialog.tsx",
+    "frontend/src/components/events/backendErrorToMessage.ts",
+    "frontend/src/components/events/eventValidation.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useCurrentUserProfile.ts",
+    "frontend/src/hooks/useEvents.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/CalendarPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
